@@ -107,10 +107,6 @@ In the YouTube app:
 
 ---
 
-## Android APK
-
-This repository also includes an Android share-target app that sends YouTube links to Termux.
-Build it on Debian/Ubuntu with `./build-apk.sh`; the output is `YtMp3.apk`.
 
 
 
