@@ -1,18 +1,27 @@
-Yes, this is the best way. One script, then you just share any YouTube video to Termux and MP3 downloads automatically.
+# Termux YouTube to MP3 Downloader
 
-1. One-time setup in Termux
+This is the easiest way to download YouTube videos as MP3 files from Termux. Run one setup script, then share any YouTube video to Termux to download it automatically.
+
+## 1. One-time setup in Termux
+
+```sh
 pkg update -y
 pkg install python ffmpeg -y
 pip install -U yt-dlp
 termux-setup-storage
-Tap Allow for storage permission.
+```
 
-2. Create the script
-Copy-paste this whole block in Termux:
+Tap **Allow** when Termux requests storage permission.
+
+## 2. Create the script
+
+Copy and paste this entire block into Termux:
+
+```sh
 cat > ~/ytmp3.sh << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 
-Colors
+# Colors
 GREEN='\033[0;32m'
 RED='\033[0;31m'
 NC='\033[0m'
@@ -25,7 +34,7 @@ if [ -z "$URL" ]; then
   read URL
 fi
 
-Download folder
+# Download folder
 OUT_DIR="$HOME/storage/downloads/YT-MP3"
 mkdir -p "$OUT_DIR"
 
@@ -57,25 +66,49 @@ fi
 EOF
 
 chmod +x ~/ytmp3.sh
-3. Use it
+```
+
+## 3. Use it
+
+Pass a YouTube link directly:
+
+```sh
 ./ytmp3.sh "https://youtu.be/dQw4w9WgXcQ"
-Or just run `./ytmp3.sh` and paste link.
+```
 
-MP3 will come with thumbnail + title/artist embedded, best quality (320kbps VBR).
+Or run the script without a link and paste it when prompted:
 
-4. Bonus: Share directly from YouTube app
-This makes it like a real app. Run once:
+```sh
+./ytmp3.sh
+```
+
+The MP3 includes an embedded thumbnail and title/artist metadata, and uses the best available quality (320 kbps VBR).
+
+## 4. Bonus: share directly from the YouTube app
+
+Create the Termux share target:
+
+```sh
 mkdir -p ~/bin
+
 cat > ~/bin/termux-url-opener << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 ~/ytmp3.sh "$1"
 EOF
+
 chmod +x ~/bin/termux-url-opener
-Now in YouTube: *Share > Termux* > MP3 auto downloads. No copy-paste.
+```
+
+In the YouTube app:
+
+1. Tap **Share**.
+2. Choose **Termux**.
+3. The MP3 will download automatically to `Download/YT-MP3`. No copy-paste required.
 
 ---
 
-Want me to add options to this script?
-1. Playlist full download
-2. Choose quality 128k / 320k to save data
-3. Download only part of video (like 1:00 to 2:30 for ringtone)
+Want to add more options to this script?
+
+- Playlist download
+- Quality selection: 128 kbps or 320 kbps
+- Partial downloads, such as a ringtone from 1:00 to 2:30
