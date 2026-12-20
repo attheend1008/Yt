@@ -107,8 +107,5 @@ In the YouTube app:
 
 ---
 
-Want to add more options to this script?
 
-- Playlist download
-- Quality selection: 128 kbps or 320 kbps
-- Partial downloads, such as a ringtone from 1:00 to 2:30
+
