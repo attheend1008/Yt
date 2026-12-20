@@ -24,7 +24,7 @@ zip -q YtMp3.apk classes.dex
 
 "$BT/zipalign" -f 4 YtMp3.apk YtMp3-aligned.apk
 
-KEY="$BUILD/ytmp3-release.keystore"
+KEY="$ROOT/ytmp3-release.keystore"
 if [ ! -f "$KEY" ]; then
   keytool -genkeypair -v \
     -keystore "$KEY" \
